@@ -8,10 +8,10 @@ class CartBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-        icon: Badge(
-          label: Text('$count · $total ₸'),
-          child: const Icon(Icons.shopping_cart),
-        ),
-        onPressed: () => Navigator.of(context).pushNamed('/cart'),
-      );
+    icon: Badge(
+      label: Text('$count · $total ₸'),
+      child: const Icon(Icons.shopping_cart),
+    ),
+    onPressed: () => Navigator.of(context).pushNamed('/cart'),
+  );
 }

@@ -5,8 +5,9 @@ import 'package:practice_9/main.dart';
 import 'package:practice_9/models/cart.dart';
 
 void main() {
-  testWidgets('Add marks the book as Added and updates the badge',
-      (WidgetTester tester) async {
+  testWidgets('Add marks the book as Added and updates the badge', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       ChangeNotifierProvider(create: (_) => Cart(), child: const Shell()),
     );
