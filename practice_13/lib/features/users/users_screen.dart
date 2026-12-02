@@ -1,4 +1,3 @@
-import 'widgets/offline_banner.dart';
 import 'widgets/users_header.dart';
 import 'widgets/load_error.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +8,7 @@ import '../settings/settings_model.dart';
 
 import 'new_user_screen.dart';
 import 'error_message.dart';
-import 'widgets/user_tile.dart';
+import 'widgets/users_list.dart';
 import 'users_model.dart';
 
 class UsersScreen extends StatelessWidget {
@@ -48,27 +47,7 @@ class UsersScreen extends StatelessWidget {
       body: model.loading && model.items.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : switch (model.error) {
-              null => Column(
-                children: [
-                  if (model.fromCache)
-                    OfflineBanner(onRetry: model.loading ? null : model.load),
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: model.load,
-                      child: ListView.separated(
-                        physics: const AlwaysScrollableScrollPhysics(),
-                        padding: const EdgeInsets.only(bottom: 88),
-                        itemCount: users.length,
-                        separatorBuilder: (_, _) => const Divider(height: 1),
-                        itemBuilder: (context, index) {
-                          final user = users[index];
-                          return UserTile(user:user);
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              null => UsersList(users:users,model:model),
               NoConnectionException() => LoadError(
                 message: 'No connection',
                 onRetry: model.load,
