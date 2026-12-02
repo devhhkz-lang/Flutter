@@ -24,10 +24,9 @@ class UserDetailScreen extends StatelessWidget {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  List<(String,String)> get details {
     final address = user.address;
-    final details = [
+    return [
       ('ID', '${user.id}'),
       ('Username', user.username),
       ('Email', user.email),
@@ -44,6 +43,10 @@ class UserDetailScreen extends StatelessWidget {
       ('Business', user.companyBusiness),
     ];
 
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(user.name)),
       body: ListView(

@@ -7,7 +7,7 @@ import 'user_repository.dart';
 import 'users_cache.dart';
 
 class HttpUserRepository implements UserRepository {
-  HttpUserRepository(this._api, this._cache);
+  const HttpUserRepository(this._api, this._cache);
 
   final ApiClient _api;
   final UsersCache _cache;

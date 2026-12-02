@@ -10,6 +10,8 @@ import 'features/auth/auth_model.dart';
 import 'features/auth/login_screen.dart';
 import 'features/settings/settings_model.dart';
 import 'features/users/http_user_repository.dart';
+import 'features/users/fake_user_repository.dart';
+import 'features/users/user_repository.dart';
 import 'features/users/users_cache.dart';
 import 'features/users/users_model.dart';
 import 'features/users/users_screen.dart';
@@ -70,7 +72,10 @@ class App extends StatelessWidget {
           ? ChangeNotifierProvider(
               create: (context) {
                 final api = context.read<ApiClient>();
-                final model = UsersModel(HttpUserRepository(api, UsersCache()));
+                const demo = bool.fromEnvironment('DEMO');
+                // final UserRepository repo = FakeUserRepository();
+                final UserRepository repo = demo ? FakeUserRepository() : HttpUserRepository(api, UsersCache());
+                final model = UsersModel(repo);
                 unawaited(model.load());
                 return model;
               },
