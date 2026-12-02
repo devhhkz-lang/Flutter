@@ -1,3 +1,4 @@
+import 'widgets/load_error.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -105,11 +106,11 @@ class UsersScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              NoConnectionException() => _LoadError(
-                message: 'Offline. No saved users yet.',
+              NoConnectionException() => LoadError(
+                message: 'No connection',
                 onRetry: model.load,
               ),
-              final ServerException error => _LoadError(
+              final ServerException error => LoadError(
                 message: errorMessage(error),
                 onRetry: model.load,
               ),
@@ -117,30 +118,8 @@ class UsersScreen extends StatelessWidget {
                   (NotFoundException() ||
                       UnauthorizedException() ||
                       BadResponseException()) =>
-                _LoadError(message: errorMessage(error)),
+                LoadError(message: errorMessage(error)),
             },
     );
   }
-}
-
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.message, this.onRetry});
-
-  final String message;
-  final Future<void> Function()? onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(message, textAlign: TextAlign.center),
-          if (onRetry != null)
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
-        ],
-      ),
-    ),
-  );
 }
