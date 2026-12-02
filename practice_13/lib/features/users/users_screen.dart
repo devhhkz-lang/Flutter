@@ -1,3 +1,4 @@
+import 'widgets/offline_banner.dart';
 import 'widgets/users_header.dart';
 import 'widgets/load_error.dart';
 import 'package:flutter/material.dart';
@@ -50,15 +51,7 @@ class UsersScreen extends StatelessWidget {
               null => Column(
                 children: [
                   if (model.fromCache)
-                    MaterialBanner(
-                      content: const Text('Saved data · no connection'),
-                      actions: [
-                        TextButton(
-                          onPressed: model.loading ? null : model.load,
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+                    OfflineBanner(onRetry: model.loading ? null : model.load),
                   Expanded(
                     child: RefreshIndicator(
                       onRefresh: model.load,
