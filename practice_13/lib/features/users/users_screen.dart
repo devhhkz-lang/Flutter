@@ -1,10 +1,11 @@
+import 'widgets/users_header.dart';
 import 'widgets/load_error.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
-import '../settings/settings_screen.dart';
+
 import 'new_user_screen.dart';
 import 'error_message.dart';
 import 'user_detail_screen.dart';
@@ -26,22 +27,7 @@ class UsersScreen extends StatelessWidget {
         .toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Users'),
-        actions: [
-          IconButton(
-            tooltip: 'Settings',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () async {
-              await Navigator.of(context).push<void>(
-                MaterialPageRoute(
-                  builder: (_) => SettingsScreen(cities: cities),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: UsersHeader(cities: cities),
       floatingActionButton: model.loading || model.error != null
           ? null
           : FloatingActionButton.extended(
