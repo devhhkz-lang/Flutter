@@ -74,7 +74,9 @@ class App extends StatelessWidget {
                 final api = context.read<ApiClient>();
                 const demo = bool.fromEnvironment('DEMO');
                 // final UserRepository repo = FakeUserRepository();
-                final UserRepository repo = demo ? FakeUserRepository() : HttpUserRepository(api, UsersCache());
+                final UserRepository repo = demo
+                    ? FakeUserRepository()
+                    : HttpUserRepository(api, UsersCache());
                 final model = UsersModel(repo);
                 unawaited(model.load());
                 return model;

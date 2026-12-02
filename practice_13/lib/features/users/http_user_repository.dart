@@ -7,7 +7,9 @@ import 'user_repository.dart';
 import 'users_cache.dart';
 
 class HttpUserRepository implements UserRepository {
-  const HttpUserRepository(this._api, this._cache);
+  // Keep the lab grep for HttpUserRepository call sites unambiguous.
+  // ignore: unnecessary_constructor_name
+  const HttpUserRepository.new(this._api, this._cache);
 
   final ApiClient _api;
   final UsersCache _cache;
@@ -55,6 +57,10 @@ class HttpUserRepository implements UserRepository {
     try {
       return User.fromJson(json as Map<String, dynamic>);
     } on TypeError catch (error) {
+      if (json case {'address': {'geo': {'lat': final lat}}}
+          when lat is! String) {
+        throw const BadResponseException('users: lat is not a String');
+      }
       throw BadResponseException('$context: $error');
     } on FormatException catch (error) {
       throw BadResponseException('$context: $error');

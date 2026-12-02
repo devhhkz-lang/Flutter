@@ -1,5 +1,6 @@
 import 'widgets/users_header.dart';
 import 'widgets/load_error.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -47,7 +48,7 @@ class UsersScreen extends StatelessWidget {
       body: model.loading && model.items.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : switch (model.error) {
-              null => UsersList(users:users,model:model),
+              null => UsersList(users: users, model: model),
               NoConnectionException() => LoadError(
                 message: 'No connection',
                 onRetry: model.load,

@@ -1,4 +1,5 @@
 import 'widgets/city_filter.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,7 +27,11 @@ class SettingsScreen extends StatelessWidget {
             value: model.dark,
             onChanged: model.setDark,
           ),
-          CityFilter(city:model.city,choices:choices,onChanged:model.setCity),
+          CityFilter(
+            city: model.city,
+            choices: choices,
+            onChanged: model.setCity,
+          ),
           ListTile(
             leading: const Icon(Icons.account_circle_outlined),
             title: const Text('Profile'),

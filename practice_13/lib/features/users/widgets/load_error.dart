@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 class LoadError extends StatelessWidget {
   const LoadError({super.key, required this.message, this.onRetry});
 

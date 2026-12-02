@@ -1,4 +1,5 @@
 import '../../core/api/api_exception.dart';
+
 String errorMessage(ApiException error) => switch (error) {
   NoConnectionException() => 'No network connection.',
   NotFoundException() => 'The requested resource was not found.',

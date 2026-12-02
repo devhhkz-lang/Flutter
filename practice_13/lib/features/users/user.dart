@@ -1,5 +1,6 @@
 import 'geo.dart';
 import 'address.dart';
+
 class User {
   const User({
     required this.id,

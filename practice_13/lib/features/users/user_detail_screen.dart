@@ -24,7 +24,7 @@ class UserDetailScreen extends StatelessWidget {
     }
   }
 
-  List<(String,String)> get details {
+  List<(String, String)> get details {
     final address = user.address;
     return [
       ('ID', '${user.id}'),
@@ -42,7 +42,6 @@ class UserDetailScreen extends StatelessWidget {
       ('Catchphrase', user.company.catchPhrase),
       ('Business', user.companyBusiness),
     ];
-
   }
 
   @override
