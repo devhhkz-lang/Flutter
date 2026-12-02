@@ -4,17 +4,10 @@ import 'package:provider/provider.dart';
 import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
-import 'user.dart';
+import 'new_user_screen.dart';
+import 'error_message.dart';
 import 'user_detail_screen.dart';
 import 'users_model.dart';
-
-String _errorMessage(ApiException error) => switch (error) {
-  NoConnectionException() => 'No network connection.',
-  NotFoundException() => 'The requested resource was not found.',
-  UnauthorizedException() => 'The server denied access.',
-  ServerException(:final status) => 'The server returned an error ($status).',
-  BadResponseException() => 'The server returned an unreadable response.',
-};
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -56,7 +49,7 @@ class UsersScreen extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (_) => ChangeNotifierProvider.value(
                       value: model,
-                      child: const _NewUserScreen(),
+                      child: const NewUserScreen(),
                     ),
                   ),
                 );
@@ -117,14 +110,14 @@ class UsersScreen extends StatelessWidget {
                 onRetry: model.load,
               ),
               final ServerException error => _LoadError(
-                message: _errorMessage(error),
+                message: errorMessage(error),
                 onRetry: model.load,
               ),
               final ApiException error &&
                   (NotFoundException() ||
                       UnauthorizedException() ||
                       BadResponseException()) =>
-                _LoadError(message: _errorMessage(error)),
+                _LoadError(message: errorMessage(error)),
             },
     );
   }
@@ -146,98 +139,6 @@ class _LoadError extends StatelessWidget {
           Text(message, textAlign: TextAlign.center),
           if (onRetry != null)
             TextButton(onPressed: onRetry, child: const Text('Retry')),
-        ],
-      ),
-    ),
-  );
-}
-
-class _NewUserScreen extends StatefulWidget {
-  const _NewUserScreen();
-
-  @override
-  State<_NewUserScreen> createState() => _NewUserScreenState();
-}
-
-class _NewUserScreenState extends State<_NewUserScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _name = TextEditingController();
-  final _username = TextEditingController();
-  final _email = TextEditingController();
-  bool _saving = false;
-
-  Future<void> _save() async {
-    if (_saving || _formKey.currentState?.validate() != true) return;
-    final model = context.read<UsersModel>();
-    setState(() => _saving = true);
-
-    try {
-      await model.create(
-        User.draft(
-          name: _name.text.trim(),
-          username: _username.text.trim(),
-          email: _email.text.trim(),
-        ),
-      );
-      if (mounted) Navigator.of(context).pop();
-    } on ApiException catch (error) {
-      if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(_errorMessage(error))));
-      }
-    } finally {
-      if (mounted) setState(() => _saving = false);
-    }
-  }
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _username.dispose();
-    _email.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('New user')),
-    body: Form(
-      key: _formKey,
-      child: ListView(
-        padding: const EdgeInsets.all(24),
-        children: [
-          TextFormField(
-            controller: _name,
-            enabled: !_saving,
-            decoration: const InputDecoration(labelText: 'Name'),
-            validator: (value) =>
-                (value ?? '').trim().isEmpty ? 'Enter a name.' : null,
-          ),
-          TextFormField(
-            controller: _username,
-            enabled: !_saving,
-            decoration: const InputDecoration(labelText: 'Username'),
-            validator: (value) =>
-                RegExp(r'^[a-zA-Z0-9_.-]+$').hasMatch((value ?? '').trim())
-                ? null
-                : 'Enter a username using letters, digits, ., _ or -.',
-          ),
-          TextFormField(
-            controller: _email,
-            enabled: !_saving,
-            decoration: const InputDecoration(labelText: 'Email'),
-            keyboardType: TextInputType.emailAddress,
-            validator: (value) =>
-                RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
-                    .hasMatch((value ?? '').trim())
-                ? null
-                : 'Enter a valid email.',
-          ),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: _saving ? null : _save,
-            child: Text(_saving ? 'Saving…' : 'Save'),
-          ),
         ],
       ),
     ),
