@@ -8,7 +8,7 @@ import '../settings/settings_model.dart';
 
 import 'new_user_screen.dart';
 import 'error_message.dart';
-import 'user_detail_screen.dart';
+import 'widgets/user_tile.dart';
 import 'users_model.dart';
 
 class UsersScreen extends StatelessWidget {
@@ -69,23 +69,7 @@ class UsersScreen extends StatelessWidget {
                         separatorBuilder: (_, _) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final user = users[index];
-                          return ListTile(
-                            title: Text(user.name),
-                            subtitle: Text(
-                              [
-                                user.email,
-                                user.address.city,
-                              ].where((value) => value.isNotEmpty).join(' · '),
-                            ),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () async {
-                              await Navigator.of(context).push<void>(
-                                MaterialPageRoute(
-                                  builder: (_) => UserDetailScreen(user: user),
-                                ),
-                              );
-                            },
-                          );
+                          return UserTile(user:user);
                         },
                       ),
                     ),
