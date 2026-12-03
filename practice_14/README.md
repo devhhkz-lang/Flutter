@@ -1,0 +1,26 @@
+# Users · Practice 14
+
+Flutter-клиент для просмотра пользователей с файловым кешем и офлайн-деморежимом.
+
+```sh
+flutter pub get
+flutter run
+flutter run --dart-define=USE_FAKES=true
+flutter run --dart-define-from-file=env/local.json
+flutter build apk --release --dart-define-from-file=env/prod.json
+```
+
+## Android release
+
+Create the local signing file at `android/key.properties` with
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
+Keep the keystore and its backup outside the repository.
+
+```sh
+flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols --dart-define-from-file=env/prod.json
+flutter build appbundle --release --dart-define-from-file=env/prod.json
+```
+
+The installable arm64 output is
+`build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`.
+Archive that APK with `build/symbols` from the same build.
