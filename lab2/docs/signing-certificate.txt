@@ -1,0 +1,21 @@
+Owner: CN=Meal Planner Lab
+Issuer: CN=Meal Planner Lab
+Serial number: 1dd47a266e0c5853
+Valid from: Sat Dec 05 12:01:11 ALMT 2026 until: Wed Apr 22 12:01:11 ALMT 2054
+Certificate fingerprints:
+	 SHA1: C5:D8:7F:18:3A:62:B8:4D:8F:E8:F0:B4:71:C2:59:89:15:66:AD:F4
+	 SHA256: A9:41:74:BB:C9:93:71:8F:E9:D2:BC:4C:39:39:11:38:D2:2F:83:C7:4D:1E:41:EB:29:3B:93:77:23:98:CF:FC
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 3072-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 1A 11 32 11 84 E6 CA DF   7D D5 A3 B5 A5 FD 4D 5E  ..2...........M^
+0010: 51 17 20 B4                                        Q. .
+]
+]
+

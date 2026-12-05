@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Что готовим? — каталог и план",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "planId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Поиск рецептов",
+      "request": {
+        "method": "GET",
+        "url": "https://www.themealdb.com/api/json/v1/1/search.php?s=chicken"
+      }
+    },
+    {
+      "name": "Карточка рецепта",
+      "request": {
+        "method": "GET",
+        "url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772"
+      }
+    },
+    {
+      "name": "Мой план",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plans"
+      }
+    },
+    {
+      "name": "Создать запись",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/plans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipeId\": \"52772\",\n  \"title\": \"Teriyaki Chicken Casserole\",\n  \"date\": \"2026-12-07\",\n  \"mealType\": \"dinner\",\n  \"servings\": 2,\n  \"done\": false,\n  \"note\": \"Приготовить вечером\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Создано\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"planId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Прочитать созданную запись",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plans/{{planId}}"
+      }
+    },
+    {
+      "name": "Изменить порции",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/plans/{{planId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipeId\": \"52772\",\n  \"title\": \"Teriyaki Chicken Casserole\",\n  \"date\": \"2026-12-07\",\n  \"mealType\": \"dinner\",\n  \"servings\": 3,\n  \"done\": false,\n  \"note\": \"Приготовить вечером\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Удалить созданную запись",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/plans/{{planId}}"
+      }
+    }
+  ]
+}

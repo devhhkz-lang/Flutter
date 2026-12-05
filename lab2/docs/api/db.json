@@ -1,0 +1,14 @@
+{
+  "plans": [
+    {
+      "id": "1",
+      "recipeId": "52772",
+      "title": "Teriyaki Chicken Casserole",
+      "date": "2026-12-07",
+      "mealType": "dinner",
+      "servings": 2,
+      "done": false,
+      "note": "Приготовить вечером"
+    }
+  ]
+}
