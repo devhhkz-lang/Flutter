@@ -4,11 +4,21 @@
       "id": "1",
       "recipeId": "52772",
       "title": "Teriyaki Chicken Casserole",
-      "date": "2026-12-07",
+      "date": "2026-12-07T00:00:00.000",
       "mealType": "dinner",
-      "servings": 2,
+      "servings": 3,
       "done": false,
       "note": "Приготовить вечером"
+    },
+    {
+      "recipeId": "53254",
+      "title": "Ezme",
+      "date": "2026-12-31T00:00:00.000",
+      "mealType": "breakfast",
+      "servings": 1,
+      "done": false,
+      "note": "Ерте турып жасау керек",
+      "id": "8EXN_MN"
     }
   ]
 }

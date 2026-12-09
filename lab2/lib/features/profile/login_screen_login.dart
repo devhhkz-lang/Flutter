@@ -22,6 +22,8 @@ class _Login extends State<LoginScreen> {
       await context.read<ProfileState>().login(email.text.trim(), password.text);
     } on FormatException catch (e) {
       if (mounted) setState(() => error = e.message);
+    } on PlatformException catch (e) {
+      if (mounted) setState(() => error = 'Не удалось сохранить вход в связке ключей (${e.code}).');
     } finally {
       if (mounted) setState(() => busy = false);
     }

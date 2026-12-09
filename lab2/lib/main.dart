@@ -25,7 +25,8 @@ import 'features/profile/profile_state.dart';
 /// Единственное место выбора между сетью и автономными репозиториями.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const vault = FlutterSecureStorage();
+  // Локальная сборка macOS сохраняет сессию в личной связке ключей.
+  const vault = FlutterSecureStorage(mOptions: MacOsOptions(usesDataProtectionKeychain: false));
   final prefs = await SharedPreferences.getInstance();
   final profile = ProfileState(prefs, vault, await vault.read(key: 'session') != null);
   final info = await PackageInfo.fromPlatform();
@@ -42,7 +43,7 @@ Future<void> main() async {
           ApiClient(
             client,
             Env.host,
-            local: Env.host == '10.0.2.2:3000',
+            local: Env.host == Env.localHost,
             token: () => vault.read(key: 'session'),
           ),
         );
