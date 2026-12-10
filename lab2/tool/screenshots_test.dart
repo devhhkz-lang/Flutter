@@ -28,13 +28,22 @@ void main() {
       await loader.load();
     });
     await tester.binding.setSurfaceSize(const Size(390, 700));
-    final catalogue = CatalogueState(FakeCatalogueRepository());
+    final repository = FakeCatalogueRepository();
+    final catalogue = CatalogueState(repository);
     await catalogue.load();
     final plans = PlanState(FakePlanRepository());
     await plans.save(
       Plan('', '52772', 'Teriyaki Chicken Casserole', DateTime(2026, 12, 7), 'dinner', 2, false, ''),
     );
-    for (final entry in {'catalogue': const CatalogueScreen(), 'plans': PlansScreen(() {})}.entries) {
+    for (final entry in {
+      'catalogue': const CatalogueScreen(),
+      'plans': PlansScreen(() {}),
+      'offline': const CatalogueScreen(),
+    }.entries) {
+      if (entry.key == 'offline') {
+        repository.fail = true;
+        await catalogue.load();
+      }
       final key = GlobalKey();
       await tester.pumpWidget(
         MultiProvider(
